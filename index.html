@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Stylish Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #d1c4e9, #e1bee7); /* light violet outside */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    form {
+      background: linear-gradient(135deg, #8e24aa, #3949ab); /* blue-violet inside */
+      color: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      width: 420px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #fff59d; /* soft yellow for heading */
+    }
+    .form-group {
+      display: flex;
+      align-items: center;
+      margin: 15px 0;
+    }
+    .form-group label {
+      width: 150px;
+      font-weight: bold;
+    }
+    .form-group input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      background: #ede7f6;
+      color: #000;
+    }
+    .checkbox-group {
+      margin: 15px 0;
+    }
+    .checkbox-group label {
+      font-weight: bold;
+    }
+    button {
+      background: #ff9800;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #f57c00;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #c8e6c9;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <form id="regForm">
+    <h2>Registration Form</h2>
+
+    <div class="form-group">
+      <label for="name">Name:</label>
+      <input type="text" id="name" placeholder="Enter Name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Enter Email Address" required>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password:</label>
+      <input type="password" id="password" placeholder="Enter Password" required>
+    </div>
+
+    <div class="form-group">
+      <label for="dob">Date of Birth:</label>
+      <input type="date" id="dob" required>
+    </div>
+
+    <div class="checkbox-group">
+      <label>
+        <input type="checkbox" id="terms" required> I accept the terms and conditions
+      </label>
+    </div>
+
+    <button type="submit">Register</button>
+    <div id="result"></div>
+  </form>
+
+  <script>
+    document.getElementById("regForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let password = document.getElementById("password").value.trim();
+      let dob = document.getElementById("dob").value;
+      let terms = document.getElementById("terms").checked;
+
+      if (!name || !email || !password || !dob) {
+        alert("All fields are required!");
+        return;
+      }
+
+      let today = new Date();
+      let dobDate = new Date(dob);
+      if (dobDate > today) {
+        alert("Date of birth cannot be in the future!");
+        return;
+      }
+
+      if (!terms) {
+        alert("You must accept the terms and conditions!");
+        return;
+      }
+
+      document.getElementById("result").innerHTML = `
+        ✅ Registration Successful! <br>
+        Name: ${name} <br>
+        Email: ${email} <br>
+        DOB: ${dob}
+      `;
+    });
+  </script>
+</body>
+</html>
